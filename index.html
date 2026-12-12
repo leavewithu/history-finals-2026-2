@@ -112,24 +112,119 @@ function errors(){
 const cardBank=[{"unit":36,"concept":1,"id":"west","q":"청을 다녀온 사신이 전한 서양의 학문과 종교를 아울러 이른 말은?","a":["서학"]},{"unit":36,"concept":1,"id":"hong","q":"『의산문답』에서 지구의 자전을 주장한 학자는?","a":["홍대용"]},{"unit":36,"concept":2,"id":"baptism","q":"베이징에서 세례를 받고 돌아와 조선의 천주교 전파에 기여한 사람은?","a":["이승훈"]},{"unit":36,"concept":2,"id":"sinyu","q":"정조 사후인 1801년, 남인 계열 인사도 타격을 입은 천주교 박해는?","a":["신유박해"]},{"unit":36,"concept":2,"id":"equal","q":"신분과 성별로 차별받던 이들에게 호응을 얻은 천주교의 핵심 사상은?","a":["평등사상","평등","인간 평등"]},{"unit":36,"concept":1,"id":"parkyeon","q":"조선에 귀화한 네덜란드인 벨테브레이의 조선 이름은?","a":["박연"]},{"unit":36,"concept":1,"id":"hamel","q":"제주도에 표착했다가 귀국한 뒤 조선에서의 생활을 서양에 알린 사람은?","a":["하멜","헨드릭 하멜"]},{"unit":37,"concept":3,"id":"gyun","q":"유형원이 역할에 따라 토지를 나누자고 한 토지 개혁론은?","a":["균전론"]},{"unit":37,"concept":3,"id":"han","q":"농가가 살아가는 데 꼭 필요한 토지를 팔지 못하게 하자는 한전론을 주장한 사람은?","a":["이익"]},{"unit":37,"concept":3,"id":"yeo","q":"정약용이 마을 단위로 공동 경작하고 일한 만큼 수확물을 나누자고 한 개혁론은?","a":["여전론"]},{"unit":37,"concept":4,"id":"wagons","q":"상품 유통을 위해 수레와 선박을 적극 이용하자고 한 실학자는?","a":["박지원"]},{"unit":37,"concept":4,"id":"consume","q":"소비가 생산과 기술의 발전을 이끈다고 본 실학자는?","a":["박제가"]},{"unit":37,"concept":4,"id":"careers","q":"사농공상 사이의 직업 차별을 없애자고 한 실학자는?","a":["유수원"]},{"unit":37,"concept":4,"id":"merchant","q":"대동법 시행 뒤 관청에 필요한 물품을 사서 납품한 상인은?","a":["공인"]},{"unit":39,"concept":5,"id":"sedo","q":"순조·헌종·철종 때 소수 외척 가문이 권력을 독점한 정치는?","a":["세도 정치"]},{"unit":39,"concept":5,"id":"landtax","q":"농사를 짓지 못하는 황무지에 토지세를 물린 것은 삼정 중 무엇의 문란인가?","a":["전정"]},{"unit":39,"concept":5,"id":"militarytax","q":"죽은 사람이나 어린아이에게도 군포를 거둔 것은 삼정 중 무엇의 문란인가?","a":["군정"]},{"unit":39,"concept":5,"id":"grain","q":"겨가 섞인 곡식을 억지로 빌려주고 이자를 받은 것은 삼정 중 무엇의 문란인가?","a":["환정","환곡"]},{"unit":39,"concept":6,"id":"founder","q":"경주에서 동학을 창시한 인물은?","a":["최제우"]},{"unit":39,"concept":6,"id":"god","q":"동학에서 ‘사람이 한울님을 모신다’는 뜻의 가르침은?","a":["시천주","시천주 사상"]},{"unit":39,"concept":6,"id":"prophecy","q":"조선 후기에 정씨가 새 왕조를 세운다는 예언을 담은 책은?","a":["정감록"]},{"unit":40,"concept":7,"id":"regional","q":"1811년 평안도 차별에 반발해 봉기를 이끈 사람은?","a":["홍경래"]},{"unit":40,"concept":7,"id":"fort","q":"홍경래의 봉기군이 마지막으로 항전하다 진압된 성은?","a":["정주성"]},{"unit":40,"concept":8,"id":"jinju","q":"1862년 유계춘 등이 봉기하여 임술 농민 봉기가 전국으로 퍼지는 계기를 만든 도시는?","a":["진주"]},{"unit":40,"concept":8,"id":"leader","q":"진주 농민 봉기를 주도한 몰락 양반은?","a":["유계춘"]},{"unit":40,"concept":8,"id":"samjeong","q":"임술 농민 봉기 뒤 정부가 삼정의 폐단을 고치려고 설치한 기구는?","a":["삼정이정청"]},{"unit":41,"concept":9,"id":"house","q":"흥선 대원군이 양반집에도 군포를 거두도록 한 제도는?","a":["호포제"]},{"unit":41,"concept":9,"id":"granary","q":"흥선 대원군이 환곡을 마을에서 공동 운영하도록 한 제도는?","a":["사창제"]},{"unit":41,"concept":9,"id":"council","q":"흥선 대원군이 비변사를 폐지한 뒤 기능을 회복시킨 최고 행정 기구는?","a":["의정부"]},{"unit":41,"concept":9,"id":"coin","q":"경복궁 중건 비용을 마련하려고 대량 발행해 물가 상승을 일으킨 화폐는?","a":["당백전"]},{"unit":41,"concept":10,"id":"persecution","q":"프랑스가 1866년 강화도를 침략하면서 구실로 삼은 천주교 박해는?","a":["병인박해"]},{"unit":41,"concept":10,"id":"french","q":"정족산성에서 양헌수 부대가 프랑스군에 맞선 사건은?","a":["병인양요"]},{"unit":41,"concept":10,"id":"books","q":"프랑스군이 병인양요 때 외규장각에서 약탈한 왕실 의식 기록은?","a":["의궤","외규장각 의궤"]},{"unit":41,"concept":11,"id":"sherman","q":"1866년 평양에서 불탔고 훗날 미국이 강화도 침략의 구실로 삼은 상선은?","a":["제너럴 셔먼호","셔먼호"]},{"unit":41,"concept":11,"id":"gwang","q":"신미양요 때 광성보에서 미군에 맞선 조선의 장수는?","a":["어재연"]},{"unit":41,"concept":11,"id":"stela","q":"신미양요 뒤 서양과의 통상 수교 거부를 알리려고 전국에 세운 비석은?","a":["척화비"]},{"unit":42,"concept":12,"id":"unyo","q":"일본이 강화도 조약을 강요하는 직접적인 구실이 된 1875년 사건은?","a":["운요호 사건","운양호 사건"]},{"unit":42,"concept":12,"id":"treaty","q":"운요호 사건 이듬해 조선이 일본과 체결한 조약은?","a":["강화도 조약","조일 수호 조규","병자수호조약"]},{"unit":42,"concept":13,"id":"oldarmy","q":"1882년 차별 대우를 받던 구식 군인들이 일으킨 사건은?","a":["임오군란"]},{"unit":42,"concept":13,"id":"coup","q":"1884년 김옥균 등 급진 개화파가 일으켰으나 3일 만에 끝난 정변은?","a":["갑신정변"]},{"unit":42,"concept":14,"id":"jeon","q":"1894년 고부에서 봉기하고 동학 농민군을 이끈 지도자는?","a":["전봉준"]},{"unit":42,"concept":14,"id":"office","q":"동학 농민군이 전라도 각지에 설치한 자치 개혁 기구는?","a":["집강소"]},{"unit":42,"concept":14,"id":"reform","q":"1894년 정부가 신분제 폐지 등을 추진한 개혁은?","a":["갑오개혁"]},{"unit":43,"concept":15,"id":"club","q":"독립문을 세우고 만민 공동회를 연 단체는?","a":["독립 협회"]},{"unit":43,"concept":15,"id":"public","q":"1898년 독립 협회가 열어 시민들이 이권 침탈과 민권 문제를 논의한 집회는?","a":["만민 공동회"]},{"unit":43,"concept":15,"id":"imperial","q":"대한 제국이 1899년 황제의 권한을 명시해 발표한 국가 규범은?","a":["대한국 국제"]},{"unit":43,"concept":16,"id":"eulsa","q":"1905년 일본이 대한 제국의 외교권을 빼앗으려고 강요한 조약은?","a":["을사늑약","을사조약","제2차 한일 협약"]},{"unit":43,"concept":16,"id":"diplomacy","q":"을사늑약으로 대한 제국이 빼앗긴, 다른 나라와 교섭할 권리는?","a":["외교권"]},{"unit":43,"concept":16,"id":"hague","q":"고종이 1907년 을사늑약의 부당함을 알리려 특사를 보낸 네덜란드 도시는?","a":["헤이그"]},{"unit":43,"concept":17,"id":"debt","q":"1907년 국민이 성금을 모아 나라의 빚을 갚으려 한 운동은?","a":["국채 보상 운동"]},{"unit":43,"concept":17,"id":"ito","q":"안중근이 1909년 하얼빈에서 저격한 초대 한국 통감은?","a":["이토 히로부미"]},{"unit":44,"concept":18,"id":"school","q":"이회영 등이 1911년 서간도에 세운 독립군 양성 기관의 설립 당시 이름은?","a":["신흥강습소"]},{"unit":44,"concept":18,"id":"secret","q":"1915년 대구에서 결성되어 박상진이 총사령을 맡은 비밀 결사는?","a":["대한 광복회","광복회"]},{"unit":44,"concept":19,"id":"march","q":"1919년 독립 선언을 계기로 전국과 해외로 퍼진 만세 운동은?","a":["3·1 운동","3.1 운동","삼일 운동"]},{"unit":44,"concept":20,"id":"republic","q":"1919년 4월 대한민국 임시 헌장이 선언한 정치 체제는?","a":["민주 공화제","민주 공화정","민주 공화국"]},{"unit":44,"concept":20,"id":"shanghai","q":"대한민국 임시 정부가 1919년 4월 출범한 중국 도시는?","a":["상하이","상해"]},{"unit":44,"concept":21,"id":"hongb","q":"1920년 봉오동 전투에서 대한독립군을 이끈 사람은?","a":["홍범도"]},{"unit":44,"concept":21,"id":"kimj","q":"청산리 전투에서 북로군정서군을 지휘한 장군은?","a":["김좌진"]},{"unit":45,"concept":22,"id":"security","q":"1925년 일제가 독립운동과 사회주의 운동을 탄압하는 데 이용한 법은?","a":["치안 유지법"]},{"unit":45,"concept":23,"id":"rice","q":"일본의 쌀 부족을 해결하기 위해 조선의 쌀 생산을 늘리려 한 계획은?","a":["산미 증식 계획"]},{"unit":45,"concept":24,"id":"june","q":"1926년 순종의 장례일을 계기로 일어난 만세 운동은?","a":["6·10 만세 운동","6.10 만세 운동","육십 만세 운동"]},{"unit":45,"concept":24,"id":"gwangju","q":"1929년 광주에서 민족 차별에 항의한 학생들의 시위가 확산된 운동은?","a":["광주 학생 항일 운동","광주 학생 운동","광주 학생 독립 운동"]},{"unit":45,"concept":24,"id":"singan","q":"민족주의자와 사회주의자가 함께 결성해 광주 학생 항일 운동에 조사단을 보낸 단체는?","a":["신간회"]},{"unit":45,"concept":25,"id":"worker","q":"평양 을밀대에 올라 임금 삭감에 항의한 여성 노동자는?","a":["강주룡"]},{"unit":45,"concept":25,"id":"products","q":"‘우리 물건을 쓰자’며 민족 산업을 키우려 한 운동은?","a":["물산 장려 운동"]},{"unit":45,"concept":26,"id":"kimw","q":"의열단을 조직했고 훗날 한커우에서 조선의용대를 창설한 사람은?","a":["김원봉"]},{"unit":45,"concept":26,"id":"kimg","q":"윤봉길이 활동한 한인 애국단을 조직한 사람은?","a":["김구"]},{"unit":46,"concept":27,"id":"mobilize","q":"1938년 일제가 전쟁을 위해 인력과 물자를 동원하려고 제정한 법은?","a":["국가 총동원법"]},{"unit":46,"concept":27,"id":"assimilation","q":"일본과 조선은 한 몸이라며 민족 말살을 내세운 일제의 구호는?","a":["내선일체"]},{"unit":46,"concept":28,"id":"chongqing","q":"대한민국 임시 정부가 1940년에 정착해 광복 때까지 머문 도시는?","a":["충칭","중경"]},{"unit":46,"concept":28,"id":"army","q":"1940년 충칭에서 대한민국 임시 정부가 창설한 군대는?","a":["한국광복군","광복군"]},{"unit":46,"concept":28,"id":"three","q":"임시 정부 건국 강령에서 정치·경제·교육의 균등을 강조한 사상은?","a":["삼균주의"]},{"unit":46,"concept":29,"id":"yanan","q":"옌안에서 조선 독립 동맹의 군대로 활동한 부대는?","a":["조선의용군"]},{"unit":46,"concept":29,"id":"hankou","q":"1938년 한커우에서 김원봉이 창설한 부대는?","a":["조선의용대"]},{"unit":46,"concept":30,"id":"yeo-46","q":"1944년 국내에서 조선 건국 동맹을 조직한 대표 인물은?","a":["여운형"]},{"unit":46,"concept":30,"id":"domestic","q":"여운형 등이 광복 전에 국내에서 비밀리에 조직한 단체는?","a":["조선 건국 동맹","건국 동맹"]}];
 const topics={36:'서학과 세계관',37:'실학과 개혁론',39:'세도 정치와 사회 불안',40:'농민 봉기',41:'개항 이전 조선',42:'개항과 근대 개혁',43:'대한 제국과 국권 수호',44:'무단 통치와 3·1 운동',45:'민족 분열 통치와 저항',46:'민족 말살과 광복 준비'};
 const cardById=new Map(cardBank.map(c=>[c.id,c]));
-const modes={today:'오늘 암기',all:'전체',new:'미확인',again:'복습할 카드',exam:'시험 오답'};
+const memoryHints={
+ west:'천주교는 그중 하나야. 서쪽에서 온 지식 전체를 부르는 두 글자를 생각해 봐.',
+ hong:'박지원은 수레와 배를 이야기했지. 여기서는 하늘과 별을 관찰하고 중국 중심의 세계관에 의문을 던진 사람이야.',
+ baptism:'외국인 선교사의 이름이 아니야. 조선 사람이 청에 가서 직접 세례를 받았다는 점이 단서야.',
+ sinyu:'프랑스가 쳐들어온 1866년보다 앞이야. 정조가 죽은 바로 다음 해의 간지를 떠올려 봐.',
+ equal:'신분이 달라도 하느님 앞에서는 누구도 더 높거나 낮지 않다는 뜻이야.',
+ parkyeon:'하멜은 돌아가서 기록을 남겼어. 이 사람은 조선에 남아 홍이포 제작을 도왔지.',
+ hamel:'박연은 조선에 정착했어. 이 사람은 돌아가서 자기 이름이 붙은 표류 기록을 남겼어.',
+ gyun:'함께 농사짓자는 게 아니야. 땅을 나누되 각자 맡은 역할에 따라 몫을 정하자는 주장이야.',
+ han:'모든 땅을 다시 나누자는 유형원과 달라. 최소한의 땅을 팔지 못하게 하자고 한 성호 선생이야.',
+ yeo:'마을을 하나의 단위로 보고 밭을 함께 일궈. 중요한 건 땅의 넓이보다 일한 만큼 나눈다는 거야.',
+ wagons:'소비를 늘리자는 박제가와 구분해 봐. 여기서는 물건을 실어 나르는 데 관심을 둔 『열하일기』의 저자야.',
+ consume:'수레와 배보다 물건을 쓰는 사람에 주목했어. 소비가 생산을 일으킨다고 본 『북학의』의 저자야.',
+ careers:'수레를 늘리자는 주장도, 소비하자는 주장도 아니야. 직업 사이의 차별을 비판한 『우서』의 저자야.',
+ merchant:'물건을 직접 만드는 장인이 아니야. 나라에서 대가를 받고 관청에 물건을 대는 상인이야.',
+ sedo:'왕이 바뀌어도 왕실과 혼인한 몇몇 집안이 힘을 쥐고 있었어. 붕당 사이의 경쟁과는 달라.',
+ landtax:'군인이나 곡식 말고 밭에 붙는 세금이야. 한자로 밭을 가리키는 글자를 떠올려 봐.',
+ militarytax:'죽은 사람의 땅이 아니라 군역을 문제 삼아 베를 내라고 했어. 세 부담의 종류가 단서야.',
+ grain:'땅에 매긴 세금도, 군역 대신 내는 베도 아니야. 곡식을 빌려줬다가 돌려받는 과정에서 생긴 폐단이야.',
+ founder:'전봉준은 훗날 농민군을 이끌었어. 여기서는 그보다 앞서 동학을 처음 세운 수운 선생이야.',
+ god:'세 글자를 뜻으로 풀면 ‘모실 시, 하늘 천, 주인 주’야.',
+ prophecy:'책 제목이야. 새 왕조를 연다고 예언한 사람의 성씨가 제목 첫 글자에 들어가.',
+ regional:'남쪽 진주의 유계춘이 아니야. 북서쪽 평안도 차별에 맞서 정주성에서 끝까지 싸운 봉기의 지도자야.',
+ fort:'1862년 경상도의 진주와 이름이 비슷해. 이 성은 북쪽 평안도에 있어.',
+ jinju:'홍경래가 항전한 북쪽 정주가 아니야. 유계춘의 봉기는 남쪽 경상도에서 시작됐어.',
+ leader:'1811년 평안도의 홍경래와 구분해 봐. 남쪽 진주에서 농민들과 함께 일어선 인물이야.',
+ samjeong:'농민군의 집강소가 아니야. 정부가 세 가지 세금 제도를 바로잡으려고 만든 관청이야.',
+ house:'마을의 곡식 창고가 아니라 집집마다 내는 군포 이야기야. 집 호(戶), 베 포(布)를 이어 봐.',
+ granary:'양반집에 군포를 거두는 정책이 아니야. 마을 사람들이 공동으로 곡식을 맡아 두는 창고를 떠올려 봐.',
+ council:'없앤 기구는 비변사야. 되살린 쪽은 영의정·좌의정·우의정이 나랏일을 의논하던 곳이야.',
+ coin:'원납전은 거둔 돈이야. 여기서는 새로 찍어 낸 동전 한 닢을 보통 동전 백 닢 값으로 치게 했어.',
+ persecution:'침략 자체가 아니라 프랑스가 내세운 구실을 묻고 있어. 답은 ‘양요’가 아니라 ‘박해’로 끝나.',
+ french:'박해는 구실이고 문제는 그 뒤의 침략이야. 1866년 프랑스는 정족산성, 1871년 미국은 광성보로 구분해.',
+ books:'왕조 전체의 역사를 적은 실록이 아니야. 한 행사를 다음에도 치를 수 있게 절차와 모습을 기록한 책이야.',
+ sherman:'일본 군함 운요호가 아니야. 강화도가 아니라 평양에 왔던 미국 상선의 이름을 떠올려 봐.',
+ gwang:'정족산성의 양헌수가 아니야. 미국이 공격한 광성보를 지킨 장수의 성은 ‘어’야.',
+ stela:'조약을 맺었다는 표지가 아니야. ‘화친을 물리친다’는 뜻을 돌에 새겼어.',
+ unyo:'미국 상선이 평양에서 불탄 사건과 구분해. 이 배는 일본 군함이고, 이듬해 조약을 강요하는 구실이 됐어.',
+ treaty:'배 이름이 아니라 조약 이름이야. 강화도에서 맺었고 일본에 해안 측량권을 주었어.',
+ oldarmy:'김옥균 같은 개화파 관리가 아니라 급료 차별에 시달린 군인들이 일어났어. 끝 두 글자는 군인들의 난을 뜻해.',
+ coup:'구식 군인의 봉기가 아니야. 개화파가 우정총국 행사 때 시작했고 새 정부가 사흘 만에 무너졌어.',
+ jeon:'동학을 창시한 최제우와 구분해 봐. 이 사람은 ‘녹두 장군’이라고도 불렸어.',
+ office:'정부의 관청인 삼정이정청과 달라. 전라도에서 농민군 스스로 고을의 폐단을 고치던 곳이야.',
+ reform:'농민군의 활동이 아니라 정부의 제도 개혁이야. 시작한 1894년의 간지가 이름 앞에 붙어.',
+ club:'만민 공동회는 집회 이름이야. 여기서는 그 집회를 열고 독립문을 세운 단체 이름을 물어.',
+ public:'독립 협회는 주최한 단체야. 여기서는 ‘온 백성이 함께 모인다’는 뜻의 집회 이름을 떠올려 봐.',
+ imperial:'1919년의 임시 헌장이 아니야. 황제가 권력을 행사하는 대한 제국의 국가 체제를 적은 규범이야.',
+ eulsa:'1910년의 강제 병합 전이야. 나라 전체가 아니라 외교권을 먼저 빼앗았고, 강제로 맺었다는 뜻의 ‘늑약’이 붙어.',
+ diplomacy:'외국 사람을 재판하는 권리는 재판권이야. 여기서 빼앗긴 건 나라를 대표해 외국과 조약을 맺는 권리야.',
+ hague:'네덜란드의 수도 이름이 아니야. 이준·이상설·이위종이 만국 평화 회의에 가려고 한 도시야.',
+ debt:'우리 물건 사기 운동은 나중 일이야. 여기서는 담배를 끊어 모은 돈으로 나라가 빌린 돈을 갚으려 했어.',
+ ito:'누가 의거를 했느냐가 아니라 그 상대를 묻고 있어. 일본식 성과 이름으로 답해 봐.',
+ school:'나중 이름은 신흥 무관 학교야. 처음 문을 열 때에는 학교 대신 ‘강습을 하는 곳’이라는 말이 붙었어.',
+ secret:'1940년 충칭에서 창설된 군대가 아니야. 이 조직은 1915년 대구에서 생겼고 이름이 ‘회’로 끝나.',
+ march:'순종 장례일인 6월의 만세 운동보다 앞이야. 1919년 봄 독립 선언을 한 날짜가 이름이 됐어.',
+ republic:'황제의 나라와 반대로 생각해 봐. 주권은 국민에게 있고, 왕위를 물려받는 군주는 없는 체제야.',
+ shanghai:'광복 때 머문 충칭이 아니야. 1919년에 임시 정부가 처음 자리 잡은 중국 동쪽의 항구 도시야.',
+ hongb:'북로군정서군의 김좌진과 짝을 바꿔 보지 마. 여기서는 봉오동의 대한독립군 지휘관이야.',
+ kimj:'봉오동에서 대한독립군을 이끈 홍범도가 아니야. 여기서는 청산리의 북로군정서군 지휘관이야.',
+ security:'사람과 물자를 전쟁에 동원하는 법보다 먼저 나왔어. 일제는 질서를 지킨다는 명목으로 사상과 운동을 탄압했어.',
+ rice:'토지 소유자를 조사하는 사업이 아니야. 이름을 뜻으로 풀면 ‘쌀 생산을 늘리는 계획’이야.',
+ june:'1919년 3월의 독립 선언과 달라. 순종의 장례식이 열린 6월의 날짜가 이름 앞에 붙어.',
+ gwangju:'1929년에 일어났어. 이름을 ‘어디에서, 누가, 무엇에 맞섰나’ 순서로 조합해 봐.',
+ singan:'의견이 다른 두 세력이 힘을 합친 단체야. 1929년 학생 시위 때 광주에 조사단을 보냈고 이름은 ‘회’로 끝나.',
+ worker:'을밀대는 평양에 있어. 임금 삭감에 항의해 높은 누각 위에서 홀로 농성한 여성의 이름이야.',
+ products:'나라의 빚을 갚는 게 아니라 조선 사람이 만든 물건을 사는 운동이야. 무엇을 장려했는지 생각해 봐.',
+ kimw:'한인 애국단의 김구가 아니야. 의열단과 조선의용대, 두 조직에 공통으로 연결되는 사람이야.',
+ kimg:'의열단의 김원봉과 달라. 이봉창과 윤봉길의 의거를 지원한 백범 선생이야.',
+ mobilize:'1925년 사상을 탄압한 법과 구별해. 여기서는 전쟁에 인력과 물자를 모두 끌어모으는 게 목적이야.',
+ assimilation:'‘내지’는 일본, ‘선’은 조선이야. 둘을 한 몸이라고 하는 네 글자 구호를 떠올려 봐.',
+ chongqing:'출발점 상하이와 구분해. 여기서는 이동을 마친 임시 정부가 한국광복군을 창설한 도시야.',
+ army:'옌안의 부대가 아니라 충칭의 임시 정부에 소속됐어. 나라의 빛을 되찾는다는 뜻이 이름에 들어 있어.',
+ three:'조소앙이 제시했어. 정치·경제·교육, 세 영역을 고르게 한다는 뜻에서 ‘셋’과 ‘고를 균’을 이어 봐.',
+ yanan:'한커우에서 출발한 부대 이름은 ‘대’로 끝나. 옌안에서 조선 독립 동맹에 소속된 이 부대는 ‘군’으로 끝나.',
+ hankou:'옌안에서 활동한 부대 이름은 ‘군’으로 끝나. 김원봉이 한커우에서 창설한 이 부대는 ‘대’로 끝나.',
+ 'yeo-46':'광복 뒤 건국 준비 위원회에도 참여한 인물이야. 중국의 김구가 아니라 국내에서 활동한 몽양 선생이야.',
+ domestic:'광복 뒤 건국 준비 위원회가 되기 전이야. ‘나라를 세운다’는 말에 함께 뜻을 모은 ‘동맹’을 붙여 봐.'
+};
+function soundCue(text){return Array.from(text,ch=>{const i=ch.charCodeAt(0)-0xac00;return i>=0&&i<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(i/588)]:/\d/.test(ch)?'□':ch}).join('')}
+const modes={today:'오늘 암기',all:'전체',new:'미확인',again:'복습할 카드',hard:'3회 이상 오답',exam:'시험 오답'};
 function today(){return new Date().toLocaleDateString('sv-SE')}
 function escapeText(t){return String(t??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]))}
 function norm(t){return t.normalize('NFKC').toLowerCase().replace(/[\s·ㆍ.,・]/g,'').trim()}
-function eligible(topic,mode){return cardBank.filter(c=>(!topic||c.unit===topic)&&({all:true,today:!s.memory[c.id]||s.memory[c.id].state==='again'||s.memory[c.id].day!==today(),new:!s.memory[c.id],again:s.memory[c.id]?.state==='again',exam:!!s.errors[c.concept]?.open})[mode])}
+function eligible(topic,mode){return cardBank.filter(c=>(!topic||c.unit===topic)&&({all:true,today:!s.memory[c.id]||s.memory[c.id].state==='again'||s.memory[c.id].day!==today(),new:!s.memory[c.id],again:s.memory[c.id]?.state==='again',hard:typedMiss(s.memory[c.id])>=3,exam:!!s.errors[c.concept]?.open})[mode])}
 function beginCards(topic=0,mode='today',mix=false){
  const ids=eligible(topic,mode).map(c=>c.id);
  s.study={topic,mode,queue:mix?shuffle(ids):ids,redo:[],seen:0,total:ids.length,round:1,show:false,input:'',judged:null,day:today()};
 }
-function changeCards(topic,mode,mix=false){beginCards(topic,mode,mix);nav('cards')}
-function mixRemaining(){const d=s.study;if(!d.show&&d.queue.length>1){const old=d.queue[0];d.queue=shuffle(d.queue);if(d.queue[0]===old)d.queue.push(d.queue.shift());resetFace(d)}draw(false)}
-function resetFace(d){d.show=false;d.input='';d.judged=null}
+function lockedCard(d){return !!d&&['retry','copy'].includes(d.stage)}
+function changeCards(topic,mode,mix=false){if(!lockedCard(s.study))beginCards(topic,mode,mix);nav('cards')}
+function mixRemaining(){const d=s.study;if(!d.show&&!lockedCard(d)&&d.queue.length>1){const old=d.queue[0];d.queue=shuffle(d.queue);if(d.queue[0]===old)d.queue.push(d.queue.shift());resetFace(d)}draw(false)}
+function resetFace(d){d.show=false;d.input='';d.judged=null;d.stage='';d.wrong='';d.copyError=false}
 function storeTyped(value){s.study.input=value.slice(0,100);persist()}
 function typedMiss(m){return (m?.misses||[]).filter(z=>z.answer.trim()!=='').length}
 function logMark(id,ok,answer=''){const m=s.memory[id]??={seen:0,miss:0,misses:[]};m.seen++;if(!ok){m.miss++;(m.misses??=[]).push({at:Date.now(),answer:answer.slice(0,100)})}m.state=ok?'known':'again';m.day=today()}
+function focusCardInput(){document.querySelector('#typed')?.focus({preventScroll:true})}
+function cantRecall(){const d=s.study;if(d.show||d.stage==='copy'||!d.queue.length)return;d.input='모르겠어요';submitCard()}
+function requestHint(){const d=s.study;if(d.show||d.stage||typedMiss(s.memory[d.queue[0]])<3)return;d.stage='hint';draw(false);focusCardInput()}
 function submitCard(){
  const d=s.study,c=cardById.get(d.queue[0]);if(d.show||!c||!d.input.trim())return;
- const ok=c.a.some(a=>norm(a)===norm(d.input));logMark(c.id,ok,d.input);d.show=true;d.judged=ok;draw(false)
+ const matches=a=>norm(a)===norm(d.input);
+ if(d.stage==='copy'){
+  if(!matches(c.a[0])){d.copyError=true;draw(false);focusCardInput();document.querySelector('#typed')?.select();return}
+  const m=s.memory[c.id];m.copied=(m.copied||0)+1;d.stage='copied';d.show=true;d.judged=false;
+ }else if(c.a.some(matches)){
+  if(d.stage==='retry'||d.stage==='hint'){
+   const m=s.memory[c.id];m.helped=(m.helped||0)+1;m.state='again';m.day=today();d.stage='helped';d.judged=false;
+  }else{logMark(c.id,true,d.input);d.judged=true}
+  d.show=true;
+ }else{
+  logMark(c.id,false,d.input);d.wrong=d.input;d.input='';d.stage=d.stage==='retry'?'copy':'retry';
+ }
+ draw(false);if(!d.show)focusCardInput()
 }
 function advanceCard(){const d=s.study;if(!d.show||typeof d.judged!=='boolean'||!d.queue.length)return;
  const id=d.queue.shift();const ok=d.judged;
@@ -142,10 +237,14 @@ function cardPanel(){
  const header='<div class="kicker">기말 대비 · 단답 암기</div><div class="bar"><h1>암기노트</h1><span class="muted">확인 '+checked+' / '+set.length+'장 · 복습할 카드 '+repeat+'장</span></div>';
  const filters='<div class="memtools"><label>주제 <select onchange="changeCards(Number(this.value),s.study.mode)"><option value="0">전체 주제</option>'+Object.entries(topics).map(([k,v])=>'<option value="'+k+'" '+(+k===d.topic?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select></label><div class="seg" role="group" aria-label="카드 범위">'+Object.entries(modes).map(([k,v])=>'<button aria-pressed="'+(k===d.mode)+'" onclick="changeCards(s.study.topic,\''+k+'\')">'+v+'</button>').join('')+'</div><button class="btn" onclick="mixRemaining()" '+(d.show||d.queue.length<2?'disabled':'')+' title="남은 카드 섞기" aria-label="남은 카드 섞기">⇄</button></div>';
  if(!c)return header+filters+'<section><h2>'+(d.seen?'이번 묶음을 모두 풀었습니다.':'이 조건에 해당하는 카드가 없습니다.')+'</h2><div class="actionrow">'+button('전체 카드 보기',"changeCards(s.study.topic,'all')")+button('혼합 시험 풀기',"nav('home')",'primary')+'</div></section>';
- const count='<strong>누적 오답 '+typedMiss(s.memory[c.id])+'회</strong>';
- const form='<form class="answerform" onsubmit="event.preventDefault();submitCard()"><label for="typed">단답 입력</label><div class="row"><input id="typed" required maxlength="100" autocomplete="off" placeholder="정답을 입력하세요" value="'+escapeText(d.input)+'" oninput="storeTyped(this.value)"><button class="primary" type="submit">채점</button></div></form>';
- const result='<div class="shortanswer" aria-live="polite"><small>'+(d.judged?'정답':'오답 · 다음 바퀴에서 다시 풉니다')+'</small><strong>'+c.a[0]+'</strong>'+(d.judged===false?'<span>내 답: '+escapeText(d.input)+'</span>':'')+'</div>'+(d.judged===false?conceptStudy(c.concept,c,d.input):'')+button('다음 카드 →','advanceCard()','primary');
- return header+filters+'<p class="muted">'+d.round+'바퀴 · '+d.seen+' / '+d.total+'장 완료</p><article class="cardface"><div class="bar"><b class="kicker">주제 '+c.unit+' · '+topics[c.unit]+'</b><small>'+(d.seen+1)+' / '+d.total+'</small></div><h2>'+c.q+'</h2><div>'+count+'</div>'+(d.show?result:form)+'</article>'
+ const often=typedMiss(s.memory[c.id])>=3,copy=d.stage==='copy',hint=['hint','retry'].includes(d.stage);
+ const count='<small>누적 오답 '+typedMiss(s.memory[c.id])+'회</small>';
+ const clue=hint?'<aside class="lesson" aria-live="polite"><div class="kicker">'+(d.stage==='retry'?'다시 도전':'기억 단서')+'</div><p>'+escapeText(memoryHints[c.id])+'</p>'+(often?'<p><b>초성 단서</b> · '+escapeText(soundCue(c.a[0]))+'</p>':'')+'</aside>':often&&!d.stage&&!d.show?button('힌트 보기','requestHint()'):'';
+ const reveal=copy?'<div class="shortanswer" aria-live="polite"><small>정답</small><strong>'+escapeText(c.a[0])+'</strong><span>내가 쓴 답: '+escapeText(d.wrong)+'</span></div>':'';
+ const form=clue+reveal+'<form class="answerform" onsubmit="event.preventDefault();submitCard()"><label for="typed">'+(copy?'위 정답을 직접 써 보세요':d.stage==='retry'?'단서로 다시 떠올려 보세요':'단답 입력')+'</label><div class="row"><input id="typed" required maxlength="100" autocomplete="off" value="'+escapeText(d.input)+'" oninput="storeTyped(this.value)"><button class="primary" type="submit">'+(copy?'따라쓰기 확인':'채점')+'</button></div>'+(copy&&d.copyError?'<p role="status" class="note">위에 표시된 정답과 같게 써 보세요. 오답 횟수는 늘지 않아요.</p>':'')+'</form>'+(copy?conceptStudy(c.concept,c,d.wrong):'');
+ const unsure=copy?'':button(d.stage==='retry'?'아직 모르겠어요 · 정답 보고 쓰기':'잘 모르겠어요','cantRecall()');
+ const result=d.show?'<div class="shortanswer" aria-live="polite"><small>'+(d.judged?'혼자 맞힘':d.stage==='helped'?'힌트로 맞힘 · 다음 바퀴에 혼자 도전':d.stage==='copied'?'따라쓰기 완료 · 다음 바퀴에 혼자 도전':'복습할 카드')+'</small><strong>'+escapeText(c.a[0])+'</strong></div>'+button('다음 카드 →','advanceCard()','primary'):'';
+ return header+'<fieldset style="border:0;margin:0;padding:0;min-width:0"'+(lockedCard(d)?' disabled':'')+'>'+filters+'</fieldset><p class="muted">'+d.round+'바퀴 · '+d.seen+' / '+d.total+'장 완료</p><article class="cardface"><div class="bar"><b class="kicker">주제 '+c.unit+' · '+topics[c.unit]+'</b><small>'+(d.seen+1)+' / '+d.total+'</small></div><h2>'+c.q+'</h2><div>'+count+'</div>'+(d.show?result:form+unsure)+'</article>'
 }
 function dated(at){return at?new Date(at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'업데이트 전 기록'}
 function archiveRun(k,r,at){s.history.push({k,at,rows:r.rows.map(x=>({id:x.id,v:x.v,ans:x.ans}))})}
@@ -157,6 +256,7 @@ function initNotebook(){
  if(s.view==='drill')s.view='cards';
  if(!s.study)beginCards();
  else if(s.study.show&&s.study.judged===null)resetFace(s.study)
+ else if(s.study.show&&s.study.judged===false&&!s.study.stage){s.study.stage='copy';s.study.wrong=s.study.input;s.study.input='';s.study.show=false;s.study.judged=null}
 }
 function backup(){const file=new Blob([JSON.stringify({format:'history-final-notebook-1',state:s})],{type:'application/json'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='역사기말_학습기록_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function checkedBackup(file){
@@ -173,11 +273,13 @@ function checkedBackup(file){
  for(const [k,r] of Object.entries(raw.runs)){valid(typeof r.done==='boolean'&&int(r.i,r.rows.length-1));out.runs[k]={i:r.i,done:r.done,rows:rows(k,r.rows,true,r.done)}}
  for(const [id,x] of Object.entries(raw.errors)){const u=get(x.id);valid(u&&id===String(x.id)&&int(x.v,u.q.length-1)&&int(x.ans,4)&&x.ans>0&&typeof x.open==='boolean');out.errors[id]={id:x.id,v:x.v,ans:x.ans,open:x.open}}
  for(const [id,m] of Object.entries(raw.memory)){valid(cardById.has(id)&&int(m.seen,1e8)&&int(m.miss,m.seen)&&['again','known'].includes(m.state)&&typeof m.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(m.day));out.memory[id]={seen:m.seen,miss:m.miss,state:m.state,day:m.day,misses:(m.misses||[]).map(z=>{valid(int(z.at,8640000000000000)&&typeof z.answer==='string'&&z.answer.length<=100);return {at:z.at,answer:z.answer}})}}
+ for(const [id,m] of Object.entries(raw.memory))for(const field of ['helped','copied'])if(m[field]!=null){valid(int(m[field],1e8));out.memory[id][field]=m[field]}
  for(const t of raw.history){valid(t.at===null||int(t.at,8640000000000000));out.history.push({k:t.k,at:t.at,rows:rows(t.k,t.rows,false,true)})}
  function queue(q,test){valid(Array.isArray(q)&&q.length<=cardBank.length&&new Set(q).size===q.length&&q.every(test));return q}
  if(raw.study){const d=raw.study;valid((d.topic===0||Object.hasOwn(topics,d.topic))&&Object.hasOwn(modes,d.mode)&&int(d.seen,cardBank.length)&&int(d.total,cardBank.length)&&int(d.round,1e8)&&d.round>0&&typeof d.show==='boolean'&&[null,true,false].includes(d.judged)&&typeof d.input==='string'&&typeof d.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.day));
  const allowed=id=>cardById.has(id)&&(!d.topic||cardById.get(id).unit===d.topic);
  out.study={topic:Number(d.topic),mode:d.mode,seen:d.seen,total:d.total,round:d.round,show:d.show,judged:d.judged,input:d.input.slice(0,100),day:d.day,queue:queue(d.queue,allowed),redo:queue(d.redo,allowed)};valid(d.queue.length+d.seen===d.total&&d.redo.every(id=>!d.queue.includes(id)))}
+ if(raw.study?.stage){const d=raw.study;valid(['hint','retry','copy','helped','copied'].includes(d.stage)&&!!out.memory[d.queue[0]]&&typeof (d.wrong||'')==='string'&&(d.wrong||'').length<=100);const finished=['helped','copied'].includes(d.stage);valid(d.show===finished&&d.judged===(finished?false:null));Object.assign(out.study,{stage:d.stage,wrong:d.wrong||'',copyError:d.copyError===true})}
  if(raw.deck){const d=raw.deck;valid(int(d.seen,30)&&int(d.total,30)&&int(d.round,1e8)&&typeof d.show==='boolean');out.deck={queue:queue(d.queue,id=>int(id,30)&&id>0),redo:queue(d.redo,id=>int(id,30)&&id>0),seen:d.seen,total:d.total,round:d.round,show:d.show}}
  return out
 }
@@ -189,7 +291,7 @@ const practiceURL='https://leavewithu.github.io/history-finals-2026-2/';
 const pairKey=key+':family-link', hexKey=/^[0-9a-f]{64}$/;
 const args=new URLSearchParams(location.hash.slice(1)), viewing=args.has('parent');
 let family=null,remote=null,sent='',syncBusy=false,readBusy=false,cloudMessage='',revision='',filterBy='all',filterTopic=0;
-const labels={all:'전체',known:'현재 맞힘',again:'현재 틀림',new:'미풀이',twice:'두 번 이상 틀림',recovered:'틀렸다가 맞힘'};
+const labels={all:'전체',known:'현재 맞힘',again:'현재 틀림',new:'미풀이',twice:'두 번 이상 틀림',thrice:'3회 이상 오답',recovered:'틀렸다가 맞힘'};
 function snapshot(){return {memory:s.memory,history:s.history}}
 function cardInfo(m){
  if(!m)return {status:'new',ok:0,miss:0,events:[]};
@@ -197,9 +299,9 @@ function cardInfo(m){
  return {status:m.state,ok:Math.max(0,m.seen-m.miss),miss,events};
 }
 function progressData(data,topic){
- const rows=cardBank.filter(c=>!topic||c.unit===topic).map(c=>({c,...cardInfo(data.memory[c.id])}));
- const n={all:rows.length,known:0,again:0,new:0,twice:0,recovered:0,okAttempts:0,missAttempts:0};
- for(const r of rows){n[r.status]++;if(r.miss>=2)n.twice++;if(r.miss&&r.status==='known')n.recovered++;n.okAttempts+=r.ok;n.missAttempts+=r.miss}
+ const rows=cardBank.filter(c=>!topic||c.unit===topic).map(c=>{const m=data.memory[c.id];return {c,...cardInfo(m),helped:m?.helped||0,copied:m?.copied||0}});
+ const n={all:rows.length,known:0,again:0,new:0,twice:0,thrice:0,recovered:0,okAttempts:0,missAttempts:0,helped:0,copied:0};
+ for(const r of rows){n[r.status]++;if(r.miss>=2)n.twice++;if(r.miss>=3)n.thrice++;if(r.miss&&r.status==='known')n.recovered++;n.okAttempts+=r.ok;n.missAttempts+=r.miss;n.helped+=r.helped;n.copied+=r.copied}
  return {rows,n};
 }
 function setProgressFilter(f,t){filterBy=f;filterTopic=Number(t)||0;paintProgress()}
@@ -207,15 +309,15 @@ function paintProgress(){if(viewing){if(remote)app.innerHTML=progressPage(remote
 function studentProgress(){return progressPage(snapshot(),false)}
 function progressPage(data,parent){
  const {rows,n}=progressData(data,filterTopic),done=n.all-n.new;
- const visible=rows.filter(r=>filterBy==='all'||r.status===filterBy||(filterBy==='twice'&&r.miss>=2)||(filterBy==='recovered'&&r.status==='known'&&r.miss>0)).sort((a,b)=>b.miss-a.miss);
- const list=visible.map(({c,status,miss,events})=>'<details><summary>'+escapeText(c.q)+' <small>'+labels[status]+' · 오답 '+miss+'회</small></summary><p><b>정답</b> '+escapeText(c.a[0])+'</p>'+events.slice().reverse().map(z=>'<p><small>'+dated(z.at)+'</small> · 내 답: '+escapeText(z.answer)+'</p>').join('')+(miss?conceptStudy(c.concept,c,events.at(-1).answer):'')+'</details>').join('');
+ const visible=rows.filter(r=>filterBy==='all'||r.status===filterBy||(filterBy==='twice'&&r.miss>=2)||(filterBy==='thrice'&&r.miss>=3)||(filterBy==='recovered'&&r.status==='known'&&r.miss>0)).sort((a,b)=>b.miss-a.miss);
+ const list=visible.map(({c,status,miss,ok,events,helped,copied})=>'<details><summary>'+escapeText(c.q)+' <small>'+labels[status]+' · 오답 '+miss+'회</small></summary><p><b>정답</b> '+escapeText(c.a[0])+'</p><p>혼자 맞힘 '+ok+'회 · 힌트로 맞힘 '+helped+'회 · 따라쓰기 '+copied+'회</p>'+events.slice().reverse().map(z=>'<p><small>'+dated(z.at)+'</small> · 내 답: '+escapeText(z.answer)+'</p>').join('')+(miss?conceptStudy(c.concept,c,events.at(-1).answer):'')+'</details>').join('');
  const tests=data.history.slice().reverse();
  const controls='<div class="actionrow">'+(parent?button('지금 새로고침','readFamily()'):family?button('조회 링크 복사','copyParent()')+' '+button('다시 동기화','syncFamily()'):button('보호자 연결','connectFamily()','primary'))+'</div><p id="cloudStatus" role="status" class="muted">'+escapeText(cloudMessage||(family?'동기화 대기':'이 기기에만 저장 중 · 보호자 연결 시 채점 기록만 공유됩니다.'))+'</p>';
  return '<div class="kicker">'+(parent?'보호자 · 읽기 전용':'학습 기록')+'</div><h1>'+(parent?'아이의 학습 진도':'내 진도')+'</h1>'+controls+
  '<div class="memtools"><label>암기 주제 <select onchange="setProgressFilter(filterBy,this.value)"><option value="0">전체 주제</option>'+Object.entries(topics).map(([id,t])=>'<option value="'+id+'" '+(filterTopic===Number(id)?'selected':'')+'>'+id+' · '+t+'</option>').join('')+'</select></label></div>'+
  '<h2>암기 진도 · '+done+' / '+n.all+'장</h2><progress aria-label="확인한 카드" max="'+n.all+'" value="'+done+'" style="width:100%;accent-color:#177666"></progress>'+
  '<p>현재 맞힘 <b>'+n.known+'장</b> · 현재 틀림 <b>'+n.again+'장</b> · 미풀이 <b>'+n.new+'장</b></p>'+
- '<p>두 번 이상 틀림 <b>'+n.twice+'장</b> · 틀렸다가 맞힘 <b>'+n.recovered+'장</b></p><p class="muted">누적 풀이: 정답 '+n.okAttempts+'회 · 오답 '+n.missAttempts+'회</p>'+
+ '<p>두 번 이상 틀림 <b>'+n.twice+'장</b> · 3회 이상 오답 <b>'+n.thrice+'장</b> · 틀렸다가 맞힘 <b>'+n.recovered+'장</b></p><p class="muted">누적 풀이: 혼자 맞힘 '+n.okAttempts+'회 · 오답 '+n.missAttempts+'회 · 힌트로 맞힘 '+n.helped+'회 · 따라쓰기 '+n.copied+'회</p>'+
  '<section><h2>카드별 기록</h2><div class="memtools"><div class="seg" role="group" aria-label="카드 기록 필터">'+Object.entries(labels).map(([k,v])=>'<button aria-pressed="'+(k===filterBy)+'" onclick="setProgressFilter(\''+k+'\',filterTopic)">'+v+' '+n[k]+'</button>').join('')+'</div></div><div class="answers">'+(list||'<p>이 조건에 해당하는 카드가 없습니다.</p>')+'</div></section>'+
  '<section><h2>혼합시험 · '+tests.length+'회</h2><div class="answers">'+(tests.map(t=>'<details><summary>'+title(t.k)+' · 정답 '+score(t)+' / '+t.rows.length+' · '+dated(t.at)+'</summary>'+t.rows.map(detail).join('')+'</details>').join('')||'<p>아직 채점을 마친 시험이 없습니다.</p>')+'</div></section>';
 }
