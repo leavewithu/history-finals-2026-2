@@ -20,7 +20,7 @@ function nav(v){s.view=v;draw(true)}
 function backHome(){nav('home')}
 function navHtml(){
  const active=({exam:'home',result:'home',drill:'cards'})[s.view]||s.view,open=Object.values(s.errors).filter(x=>x.open).length;
- document.querySelector('#nav').innerHTML=[['cards','암기노트'],['home','혼합 시험'],['errors','시험 오답노트'+(open?' · '+open:'')],['history','풀이 기록'],['guide','출제 근거']].map(([v,t])=>button(t,"nav('"+v+"')",v===active?'on':'')).join('')
+ document.querySelector('#nav').innerHTML=[['cards','암기노트'],['progress','내 진도'],['home','혼합 시험'],['errors','시험 오답노트'+(open?' · '+open:'')],['history','풀이 기록'],['guide','출제 근거']].map(([v,t])=>button(t,"nav('"+v+"')",v===active?'on':'')).join('')
 }
 const title=k=>({a:'1회 모의고사',b:'2회 모의고사',x:'범위 확인용 보충',r:'오답 변형 연습'})[k];
 function paper(k,label){const r=s.runs[k];let start=r?(r.done?'채점 결과 보기':'이어서 풀기'):'시작하기';return '<article class="paper"><div class="kicker">'+(k==='a'?'제1회':'제2회')+' · 5지선다</div><h2>'+label+'</h2><p>'+ (r?(r.done?'채점 완료 · '+score(r)+' / 30':r.rows.filter(x=>x.ans!==null).length+' / 30문항 선택'):'30문항 · 권장 45분')+'</p>'+button(start,"start('"+k+"')",'primary')+'</article>'}
@@ -182,7 +182,90 @@ function checkedBackup(file){
  return out
 }
 async function restoreFile(file){if(!file)return;const field=document.querySelector('#restoreFile');try{if(file.size>16000000)throw Error();const restored=checkedBackup(await file.text());if(!confirm('현재 기말 학습 기록을 선택한 백업의 기록으로 교체할까요?'))return;s=restored;initNotebook();draw(true)}catch(e){alert('기말 연습실의 유효한 기록 백업 파일이 아닙니다. 기존 기록은 바뀌지 않았습니다.')}finally{if(field)field.value=''}}
-function draw(scroll){if((s.view==='exam'||s.view==='result')&&!s.runs[s.focus])s.view='home';navHtml();let page={home,guide,exam,result,errors,cards:cardPanel,history:historyPage}[s.view]||home;app.innerHTML=page();persist();if(scroll)window.scrollTo(0,0)}
-initNotebook();
-draw(false);
+function draw(scroll){if((s.view==='exam'||s.view==='result')&&!s.runs[s.focus])s.view='home';navHtml();let page={home,guide,exam,result,errors,cards:cardPanel,history:historyPage,progress:studentProgress}[s.view]||home;app.innerHTML=page();persist();queueFamilySync();if(scroll)window.scrollTo(0,0)}
+
+const familyBase='https://history-midterm-2026-2-default-rtdb.asia-southeast1.firebasedatabase.app/finals_progress_v1';
+const practiceURL='https://leavewithu.github.io/history-finals-2026-2/';
+const pairKey=key+':family-link', hexKey=/^[0-9a-f]{64}$/;
+const args=new URLSearchParams(location.hash.slice(1)), viewing=args.has('parent');
+let family=null,remote=null,sent='',syncBusy=false,readBusy=false,cloudMessage='',revision='',filterBy='all',filterTopic=0;
+const labels={all:'전체',known:'현재 맞힘',again:'현재 틀림',new:'미풀이',twice:'두 번 이상 틀림',recovered:'틀렸다가 맞힘'};
+function snapshot(){return {memory:s.memory,history:s.history}}
+function cardInfo(m){
+ if(!m)return {status:'new',ok:0,miss:0,events:[]};
+ const events=(m.misses||[]).filter(v=>v.answer.trim()),miss=events.length;
+ return {status:m.state,ok:Math.max(0,m.seen-m.miss),miss,events};
+}
+function progressData(data,topic){
+ const rows=cardBank.filter(c=>!topic||c.unit===topic).map(c=>({c,...cardInfo(data.memory[c.id])}));
+ const n={all:rows.length,known:0,again:0,new:0,twice:0,recovered:0,okAttempts:0,missAttempts:0};
+ for(const r of rows){n[r.status]++;if(r.miss>=2)n.twice++;if(r.miss&&r.status==='known')n.recovered++;n.okAttempts+=r.ok;n.missAttempts+=r.miss}
+ return {rows,n};
+}
+function setProgressFilter(f,t){filterBy=f;filterTopic=Number(t)||0;paintProgress()}
+function paintProgress(){if(viewing){if(remote)app.innerHTML=progressPage(remote,true)}else if(s.view==='progress')app.innerHTML=studentProgress()}
+function studentProgress(){return progressPage(snapshot(),false)}
+function progressPage(data,parent){
+ const {rows,n}=progressData(data,filterTopic),done=n.all-n.new;
+ const visible=rows.filter(r=>filterBy==='all'||r.status===filterBy||(filterBy==='twice'&&r.miss>=2)||(filterBy==='recovered'&&r.status==='known'&&r.miss>0)).sort((a,b)=>b.miss-a.miss);
+ const list=visible.map(({c,status,miss,events})=>'<details><summary>'+escapeText(c.q)+' <small>'+labels[status]+' · 오답 '+miss+'회</small></summary><p><b>정답</b> '+escapeText(c.a[0])+'</p>'+events.slice().reverse().map(z=>'<p><small>'+dated(z.at)+'</small> · 내 답: '+escapeText(z.answer)+'</p>').join('')+(miss?conceptStudy(c.concept,c,events.at(-1).answer):'')+'</details>').join('');
+ const tests=data.history.slice().reverse();
+ const controls='<div class="actionrow">'+(parent?button('지금 새로고침','readFamily()'):family?button('조회 링크 복사','copyParent()')+' '+button('다시 동기화','syncFamily()'):button('보호자 연결','connectFamily()','primary'))+'</div><p id="cloudStatus" role="status" class="muted">'+escapeText(cloudMessage||(family?'동기화 대기':'이 기기에만 저장 중 · 보호자 연결 시 채점 기록만 공유됩니다.'))+'</p>';
+ return '<div class="kicker">'+(parent?'보호자 · 읽기 전용':'학습 기록')+'</div><h1>'+(parent?'아이의 학습 진도':'내 진도')+'</h1>'+controls+
+ '<div class="memtools"><label>암기 주제 <select onchange="setProgressFilter(filterBy,this.value)"><option value="0">전체 주제</option>'+Object.entries(topics).map(([id,t])=>'<option value="'+id+'" '+(filterTopic===Number(id)?'selected':'')+'>'+id+' · '+t+'</option>').join('')+'</select></label></div>'+
+ '<h2>암기 진도 · '+done+' / '+n.all+'장</h2><progress aria-label="확인한 카드" max="'+n.all+'" value="'+done+'" style="width:100%;accent-color:#177666"></progress>'+
+ '<p>현재 맞힘 <b>'+n.known+'장</b> · 현재 틀림 <b>'+n.again+'장</b> · 미풀이 <b>'+n.new+'장</b></p>'+
+ '<p>두 번 이상 틀림 <b>'+n.twice+'장</b> · 틀렸다가 맞힘 <b>'+n.recovered+'장</b></p><p class="muted">누적 풀이: 정답 '+n.okAttempts+'회 · 오답 '+n.missAttempts+'회</p>'+
+ '<section><h2>카드별 기록</h2><div class="memtools"><div class="seg" role="group" aria-label="카드 기록 필터">'+Object.entries(labels).map(([k,v])=>'<button aria-pressed="'+(k===filterBy)+'" onclick="setProgressFilter(\''+k+'\',filterTopic)">'+v+' '+n[k]+'</button>').join('')+'</div></div><div class="answers">'+(list||'<p>이 조건에 해당하는 카드가 없습니다.</p>')+'</div></section>'+
+ '<section><h2>혼합시험 · '+tests.length+'회</h2><div class="answers">'+(tests.map(t=>'<details><summary>'+title(t.k)+' · 정답 '+score(t)+' / '+t.rows.length+' · '+dated(t.at)+'</summary>'+t.rows.map(detail).join('')+'</details>').join('')||'<p>아직 채점을 마친 시험이 없습니다.</p>')+'</div></section>';
+}
+function cloudStatus(msg){cloudMessage=msg;const el=document.querySelector('#cloudStatus');if(el)el.textContent=msg}
+function bytes(h){return Uint8Array.from(h.match(/../g),v=>parseInt(v,16))}
+function hex(a){return Array.from(new Uint8Array(a),v=>v.toString(16).padStart(2,'0')).join('')}
+function b64(a){let t='';for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(t)}
+async function cryptoInfo(reader){const raw=bytes(reader);return {room:hex(await crypto.subtle.digest('SHA-256',raw)),key:await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}}
+async function encodeReport(data,k){const iv=crypto.getRandomValues(new Uint8Array(12)),enc=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(data));return hex(iv)+'.'+b64(new Uint8Array(enc))}
+async function decodeReport(packet,k){if(typeof packet!=='string'||packet.length>1500000||!/^[0-9a-f]{24}\./.test(packet))throw Error();const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(packet.slice(0,24))},k,Uint8Array.from(atob(packet.slice(25)),c=>c.charCodeAt(0)));const raw=JSON.parse(new TextDecoder().decode(plain));if(!Number.isFinite(raw.at))throw Error();const checked=checkedBackup(JSON.stringify({format:'history-final-notebook-1',state:{runs:{},errors:{},memory:raw.memory,history:raw.history}}));return {at:raw.at,memory:checked.memory,history:checked.history}}
+async function connectFamily(){
+ if(viewing||family)return;
+ if(!Object.keys(s.memory).length&&!s.history.length){cloudStatus('채점한 기록이 없습니다. 아이가 실제로 풀던 브라우저에서 연결해 주세요.');return}
+ try{const random=()=>hex(crypto.getRandomValues(new Uint8Array(32))),f={reader:random(),writer:random(),device:random()};localStorage.setItem(pairKey,JSON.stringify(f));family=f;paintProgress();await syncFamily()}catch{cloudStatus('브라우저 저장을 허용해야 보호자 연결을 시작할 수 있습니다.')}
+}
+async function copyParent(){if(!sent){await syncFamily();if(!sent){cloudStatus('동기화가 완료된 뒤 링크를 복사할 수 있습니다.');return}}const url=practiceURL+'#parent='+family.reader;try{await navigator.clipboard.writeText(url);cloudStatus('보호자 조회 링크를 복사했습니다. 링크를 받은 사람만 조회할 수 있습니다.')}catch{window.prompt('보호자 조회 링크',url)}}
+let syncTimer;
+function queueFamilySync(){if(!family||viewing)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncFamily,250)}
+async function syncFamily(){
+ if(!family||viewing||syncBusy)return;
+ const data=snapshot(),body=JSON.stringify(data);if(body===sent)return;
+ const count=Object.values(data.memory).reduce((n,m)=>n+m.seen,0)+data.history.reduce((n,t)=>n+t.rows.length,0);
+ if(!count){cloudStatus('첫 채점 후 자동으로 동기화됩니다.');return}
+ syncBusy=true;cloudStatus('동기화 중');
+ try{const f=family,{key:k,room}=await cryptoInfo(f.reader),report=await encodeReport(JSON.stringify({at:Date.now(),...data}),k);
+ const proof=f.writer+':'+hex(crypto.getRandomValues(new Uint8Array(16)));
+ const r=await fetch(familyBase+'/'+room+'.json?print=silent',{method:'PUT',referrerPolicy:'no-referrer',body:JSON.stringify({owner:f.writer,device:f.device,count,proof,report}),signal:AbortSignal.timeout(12000)});
+ if(r.status===401||r.status===403){cloudStatus('공유되지 않았습니다. 처음 연결한 아이 브라우저의 최신 기록만 보낼 수 있습니다.');return}
+ if(!r.ok)throw Error();sent=body;cloudStatus('보호자 화면에 동기화됨 · '+dated(Date.now()))
+ }catch{cloudStatus('동기화 대기 · 기기 기록은 유지되며 연결되면 재시도합니다.')}
+ finally{syncBusy=false;if(body!==JSON.stringify(snapshot()))queueFamilySync()}
+}
+async function readFamily(){
+ if(!viewing||readBusy||!hexKey.test(args.get('parent')||''))return;
+ readBusy=true;
+ try{const {key:k,room}=await cryptoInfo(args.get('parent')),r=await fetch(familyBase+'/'+room+'/report.json',{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error();const packet=await r.json();
+ if(!packet){cloudStatus('아직 연결된 기록이 없습니다. 아이 기기에서 연결 링크를 한 번 열어 주세요.');return}
+ if(revision!==packet){const d=await decodeReport(packet,k);remote=d;revision=packet;cloudStatus('마지막 동기화 · '+dated(d.at));paintProgress()}else cloudStatus('마지막 동기화 · '+dated(remote.at));
+ }catch{cloudStatus('기록을 불러오지 못했습니다. 연결 상태와 조회 링크를 확인해 주세요.')}finally{readBusy=false}
+}
+function installFamily(){
+ try{const f=JSON.parse(localStorage.getItem(pairKey));if(f&&hexKey.test(f.reader)&&hexKey.test(f.writer)&&hexKey.test(f.device))family=f}catch{}
+}
+window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).get('parent')!==args.get('parent'))location.reload()});
+if(viewing){
+ document.querySelector('#nav').hidden=true;app.innerHTML='<div class="kicker">보호자 · 읽기 전용</div><h1>아이의 학습 진도</h1><p id="cloudStatus" role="status">기록을 불러오는 중입니다.</p>'+button('새로고침','readFamily()');
+ if(hexKey.test(args.get('parent')||'')){readFamily();setInterval(()=>{if(!document.hidden)readFamily()},12000);window.addEventListener('online',readFamily)}else cloudStatus('올바르지 않은 조회 링크입니다.');
+}else{
+ installFamily();initNotebook();draw(false);
+ window.addEventListener('online',queueFamilySync);setInterval(()=>{if(!document.hidden&&family)syncFamily()},15000);
+}
 </script></body></html>
