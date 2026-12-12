@@ -132,14 +132,14 @@ const memoryHints={
  militarytax:'죽은 사람의 땅이 아니라 군역을 문제 삼아 베를 내라고 했어. 세 부담의 종류가 단서야.',
  grain:'땅에 매긴 세금도, 군역 대신 내는 베도 아니야. 곡식을 빌려줬다가 돌려받는 과정에서 생긴 폐단이야.',
  founder:'전봉준은 훗날 농민군을 이끌었어. 여기서는 그보다 앞서 동학을 처음 세운 수운 선생이야.',
- god:'세 글자를 뜻으로 풀면 ‘모실 시, 하늘 천, 주인 주’야.',
+ god:'한울님을 멀리 있는 존재로 보지 않았어. 사람마다 자기 안에 한울님을 모신다는 세 글자 가르침이야.',
  prophecy:'책 제목이야. 새 왕조를 연다고 예언한 사람의 성씨가 제목 첫 글자에 들어가.',
  regional:'남쪽 진주의 유계춘이 아니야. 북서쪽 평안도 차별에 맞서 정주성에서 끝까지 싸운 봉기의 지도자야.',
  fort:'1862년 경상도의 진주와 이름이 비슷해. 이 성은 북쪽 평안도에 있어.',
  jinju:'홍경래가 항전한 북쪽 정주가 아니야. 유계춘의 봉기는 남쪽 경상도에서 시작됐어.',
  leader:'1811년 평안도의 홍경래와 구분해 봐. 남쪽 진주에서 농민들과 함께 일어선 인물이야.',
  samjeong:'농민군의 집강소가 아니야. 정부가 세 가지 세금 제도를 바로잡으려고 만든 관청이야.',
- house:'마을의 곡식 창고가 아니라 집집마다 내는 군포 이야기야. 집 호(戶), 베 포(布)를 이어 봐.',
+ house:'마을의 곡식 창고가 아니라 집집마다 내는 군포 이야기야. 누가 냈는지와 무엇을 냈는지를 짝지어 봐.',
  granary:'양반집에 군포를 거두는 정책이 아니야. 마을 사람들이 공동으로 곡식을 맡아 두는 창고를 떠올려 봐.',
  council:'없앤 기구는 비변사야. 되살린 쪽은 영의정·좌의정·우의정이 나랏일을 의논하던 곳이야.',
  coin:'원납전은 거둔 돈이야. 여기서는 새로 찍어 낸 동전 한 닢을 보통 동전 백 닢 값으로 치게 했어.',
@@ -200,29 +200,34 @@ function beginCards(topic=0,mode='today',mix=false){
  const ids=eligible(topic,mode).map(c=>c.id);
  s.study={topic,mode,queue:mix?shuffle(ids):ids,redo:[],seen:0,total:ids.length,round:1,show:false,input:'',judged:null,day:today()};
 }
-function lockedCard(d){return !!d&&['retry','copy'].includes(d.stage)}
+function lockedCard(d){return !!d&&['retry','initials','copy'].includes(d.stage)}
 function changeCards(topic,mode,mix=false){if(!lockedCard(s.study))beginCards(topic,mode,mix);nav('cards')}
 function mixRemaining(){const d=s.study;if(!d.show&&!lockedCard(d)&&d.queue.length>1){const old=d.queue[0];d.queue=shuffle(d.queue);if(d.queue[0]===old)d.queue.push(d.queue.shift());resetFace(d)}draw(false)}
-function resetFace(d){d.show=false;d.input='';d.judged=null;d.stage='';d.wrong='';d.copyError=false}
+function resetFace(d){d.show=false;d.input='';d.judged=null;d.stage='';d.wrong='';d.trials=[];d.copyError=false}
 function storeTyped(value){s.study.input=value.slice(0,100);persist()}
-function typedMiss(m){return (m?.misses||[]).filter(z=>z.answer.trim()!=='').length}
-function logMark(id,ok,answer=''){const m=s.memory[id]??={seen:0,miss:0,misses:[]};m.seen++;if(!ok){m.miss++;(m.misses??=[]).push({at:Date.now(),answer:answer.slice(0,100)})}m.state=ok?'known':'again';m.day=today()}
+const outcomeLabels={solo:'혼자 맞힘',hint1:'1단계 힌트로 맞힘',hint2:'2단계 힌트로 맞힘',miss:'오답'};
+function typedMiss(m){return (m?.rounds||[]).filter(r=>r.result==='miss').length}
+function recordRound(c,d,result){
+ const m=s.memory[c.id]??={seen:0,miss:0,misses:[]};
+ (m.rounds??=[]).push({at:Date.now(),result,wrong:[...(d.trials||[])]});
+ m.state=result==='solo'?'known':'again';m.day=today();
+}
 function focusCardInput(){document.querySelector('#typed')?.focus({preventScroll:true})}
 function cantRecall(){const d=s.study;if(d.show||d.stage==='copy'||!d.queue.length)return;d.input='모르겠어요';submitCard()}
-function requestHint(){const d=s.study;if(d.show||d.stage||typedMiss(s.memory[d.queue[0]])<3)return;d.stage='hint';draw(false);focusCardInput()}
 function submitCard(){
  const d=s.study,c=cardById.get(d.queue[0]);if(d.show||!c||!d.input.trim())return;
  const matches=a=>norm(a)===norm(d.input);
  if(d.stage==='copy'){
   if(!matches(c.a[0])){d.copyError=true;draw(false);focusCardInput();document.querySelector('#typed')?.select();return}
-  const m=s.memory[c.id];m.copied=(m.copied||0)+1;d.stage='copied';d.show=true;d.judged=false;
+  d.stage='copied';d.show=true;d.judged=false;
  }else if(c.a.some(matches)){
-  if(d.stage==='retry'||d.stage==='hint'){
-   const m=s.memory[c.id];m.helped=(m.helped||0)+1;m.state='again';m.day=today();d.stage='helped';d.judged=false;
-  }else{logMark(c.id,true,d.input);d.judged=true}
+  const result=d.stage==='initials'?'hint2':d.stage==='retry'?'hint1':'solo';
+  recordRound(c,d,result);d.stage=result==='solo'?'':result;d.judged=result==='solo';
   d.show=true;
  }else{
-  logMark(c.id,false,d.input);d.wrong=d.input;d.input='';d.stage=d.stage==='retry'?'copy':'retry';
+  (d.trials??=d.wrong?[d.wrong]:[]).push(d.input);d.wrong=d.input;d.input='';
+  d.stage=d.stage==='initials'?'copy':d.stage==='retry'?'initials':'retry';
+  if(d.stage==='copy')recordRound(c,d,'miss');
  }
  draw(false);if(!d.show)focusCardInput()
 }
@@ -237,24 +242,25 @@ function cardPanel(){
  const header='<div class="kicker">기말 대비 · 단답 암기</div><div class="bar"><h1>암기노트</h1><span class="muted">확인 '+checked+' / '+set.length+'장 · 복습할 카드 '+repeat+'장</span></div>';
  const filters='<div class="memtools"><label>주제 <select onchange="changeCards(Number(this.value),s.study.mode)"><option value="0">전체 주제</option>'+Object.entries(topics).map(([k,v])=>'<option value="'+k+'" '+(+k===d.topic?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select></label><div class="seg" role="group" aria-label="카드 범위">'+Object.entries(modes).map(([k,v])=>'<button aria-pressed="'+(k===d.mode)+'" onclick="changeCards(s.study.topic,\''+k+'\')">'+v+'</button>').join('')+'</div><button class="btn" onclick="mixRemaining()" '+(d.show||d.queue.length<2?'disabled':'')+' title="남은 카드 섞기" aria-label="남은 카드 섞기">⇄</button></div>';
  if(!c)return header+filters+'<section><h2>'+(d.seen?'이번 묶음을 모두 풀었습니다.':'이 조건에 해당하는 카드가 없습니다.')+'</h2><div class="actionrow">'+button('전체 카드 보기',"changeCards(s.study.topic,'all')")+button('혼합 시험 풀기',"nav('home')",'primary')+'</div></section>';
- const often=typedMiss(s.memory[c.id])>=3,copy=d.stage==='copy',hint=['hint','retry'].includes(d.stage);
+ const copy=d.stage==='copy',initials=d.stage==='initials',hint=d.stage==='retry'||initials;
  const count='<small>누적 오답 '+typedMiss(s.memory[c.id])+'회</small>';
- const clue=hint?'<aside class="lesson" aria-live="polite"><div class="kicker">'+(d.stage==='retry'?'다시 도전':'기억 단서')+'</div><p>'+escapeText(memoryHints[c.id])+'</p>'+(often?'<p><b>초성 단서</b> · '+escapeText(soundCue(c.a[0]))+'</p>':'')+'</aside>':often&&!d.stage&&!d.show?button('힌트 보기','requestHint()'):'';
+ const clue=hint?'<aside class="lesson" aria-live="polite"><div class="kicker">개념 단서</div><p>'+escapeText(memoryHints[c.id])+'</p>'+(initials?'<p><b>초성 힌트</b> · '+escapeText(soundCue(c.a[0]))+'</p>':'')+'</aside>':'';
  const reveal=copy?'<div class="shortanswer" aria-live="polite"><small>정답</small><strong>'+escapeText(c.a[0])+'</strong><span>내가 쓴 답: '+escapeText(d.wrong)+'</span></div>':'';
- const form=clue+reveal+'<form class="answerform" onsubmit="event.preventDefault();submitCard()"><label for="typed">'+(copy?'위 정답을 직접 써 보세요':d.stage==='retry'?'단서로 다시 떠올려 보세요':'단답 입력')+'</label><div class="row"><input id="typed" required maxlength="100" autocomplete="off" value="'+escapeText(d.input)+'" oninput="storeTyped(this.value)"><button class="primary" type="submit">'+(copy?'따라쓰기 확인':'채점')+'</button></div>'+(copy&&d.copyError?'<p role="status" class="note">위에 표시된 정답과 같게 써 보세요. 오답 횟수는 늘지 않아요.</p>':'')+'</form>'+(copy?conceptStudy(c.concept,c,d.wrong):'');
- const unsure=copy?'':button(d.stage==='retry'?'아직 모르겠어요 · 정답 보고 쓰기':'잘 모르겠어요','cantRecall()');
- const result=d.show?'<div class="shortanswer" aria-live="polite"><small>'+(d.judged?'혼자 맞힘':d.stage==='helped'?'힌트로 맞힘 · 다음 바퀴에 혼자 도전':d.stage==='copied'?'따라쓰기 완료 · 다음 바퀴에 혼자 도전':'복습할 카드')+'</small><strong>'+escapeText(c.a[0])+'</strong></div>'+button('다음 카드 →','advanceCard()','primary'):'';
+ const form=clue+reveal+'<form class="answerform" onsubmit="event.preventDefault();submitCard()"><label for="typed">'+(copy?'위 정답을 직접 써 보세요':initials?'초성을 보고 떠올려 보세요':hint?'단서로 다시 떠올려 보세요':'단답 입력')+'</label><div class="row"><input id="typed" required maxlength="100" autocomplete="off" value="'+escapeText(d.input)+'" oninput="storeTyped(this.value)"><button class="primary" type="submit">'+(copy?'따라쓰기 확인':'채점')+'</button></div>'+(copy&&d.copyError?'<p role="status" class="note">위에 표시된 정답과 같게 써 보세요. 오답 횟수는 늘지 않아요.</p>':'')+'</form>'+(copy?conceptStudy(c.concept,c,d.wrong):'');
+ const unsure=copy?'':button(initials?'아직 모르겠어요 · 정답 보고 쓰기':hint?'아직 모르겠어요':'잘 모르겠어요','cantRecall()');
+ const result=d.show?'<div class="shortanswer" aria-live="polite"><small>'+(d.judged?outcomeLabels.solo:(outcomeLabels[d.stage]||(d.stage==='copied'?'따라쓰기 완료':'힌트로 맞힘'))+' · 다음 바퀴에 혼자 도전')+'</small><strong>'+escapeText(c.a[0])+'</strong></div>'+button('다음 카드 →','advanceCard()','primary'):'';
  return header+'<fieldset style="border:0;margin:0;padding:0;min-width:0"'+(lockedCard(d)?' disabled':'')+'>'+filters+'</fieldset><p class="muted">'+d.round+'바퀴 · '+d.seen+' / '+d.total+'장 완료</p><article class="cardface"><div class="bar"><b class="kicker">주제 '+c.unit+' · '+topics[c.unit]+'</b><small>'+(d.seen+1)+' / '+d.total+'</small></div><h2>'+c.q+'</h2><div>'+count+'</div>'+(d.show?result:form+unsure)+'</article>'
 }
 function dated(at){return at?new Date(at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'업데이트 전 기록'}
 function archiveRun(k,r,at){s.history.push({k,at,rows:r.rows.map(x=>({id:x.id,v:x.v,ans:x.ans}))})}
-function historyPage(){const tests=s.history.slice().reverse(),miss=Object.entries(s.memory).filter(([id,m])=>m.miss>0).sort((a,b)=>typedMiss(b[1])-typedMiss(a[1]));
- return '<div class="kicker">이 브라우저에 저장</div><h1>풀이 기록</h1><div class="actionrow">'+button('기록 백업','backup()')+'<label class="btn" for="restoreFile">기록 불러오기</label><input hidden type="file" id="restoreFile" accept=".json,application/json" onchange="restoreFile(this.files[0])"></div><section><h2>시험 기록 · '+tests.length+'회</h2><div class="answers">'+(tests.map(t=>'<details><summary>'+title(t.k)+' · '+score(t)+' / '+t.rows.length+' · '+dated(t.at)+'</summary>'+t.rows.map(detail).join('')+'</details>').join('')||'<p>채점을 마친 시험이 여기에 쌓입니다.</p>')+'</div></section><section><h2>암기에서 막혔던 카드 · '+miss.length+'장</h2><ul class="lines">'+(miss.map(([id,m])=>{const c=cardById.get(id);return '<li><strong>'+c.q+'</strong><span>'+c.a[0]+' · 누적 오답 '+typedMiss(m)+'회'+(m.miss>typedMiss(m)?' · 이전 복습 표시 '+(m.miss-typedMiss(m))+'회':'')+' · '+(m.state==='again'?'복습 중':'암기 확인')+'</span>'+(m.misses||[]).slice().reverse().map(z=>'<div><small>'+dated(z.at)+' · '+(z.answer?'내 답: '+escapeText(z.answer):'자가 확인: 다시 외울 것')+'</small></div>').join('')+'</li>'}).join('')||'<li>기록된 오답이 아직 없습니다.</li>')+'</ul></section>'
+function historyPage(){const tests=s.history.slice().reverse(),review=progressData(snapshot(),0).rows.filter(r=>r.miss||r.hint1||r.hint2||r.oldMiss||r.oldHelp).sort((a,b)=>b.miss-a.miss||b.hint2-a.hint2||b.oldMiss-a.oldMiss);
+ return '<div class="kicker">이 브라우저에 저장</div><h1>풀이 기록</h1><div class="actionrow">'+button('기록 백업','backup()')+'<label class="btn" for="restoreFile">기록 불러오기</label><input hidden type="file" id="restoreFile" accept=".json,application/json" onchange="restoreFile(this.files[0])"></div><section><h2>시험 기록 · '+tests.length+'회</h2><div class="answers">'+(tests.map(t=>'<details><summary>'+title(t.k)+' · '+score(t)+' / '+t.rows.length+' · '+dated(t.at)+'</summary>'+t.rows.map(detail).join('')+'</details>').join('')||'<p>채점을 마친 시험이 여기에 쌓입니다.</p>')+'</div></section><section><h2>암기에서 막혔던 카드 · '+review.length+'장</h2><div class="answers">'+(review.map(r=>'<details><summary>'+escapeText(r.c.q)+' · '+labels[r.status]+'</summary><p>정답: '+escapeText(r.c.a[0])+'</p><p>'+tally(r)+'</p>'+oldTally(r)+roundHistory(r)+'</details>').join('')||'<p>아직 복습할 기록이 없습니다.</p>')+'</div></section>'
 }
 function initNotebook(){
  s.memory??={};s.history??=[];if(s.notebook!==1){for(const [k,r] of Object.entries(s.runs))if(r.done)archiveRun(k,r,null);s.notebook=1;s.view='cards'}
  if(s.view==='drill')s.view='cards';
  if(!s.study)beginCards();
+ else if(s.study.stage==='hint')s.study.stage='initials';
  else if(s.study.show&&s.study.judged===null)resetFace(s.study)
  else if(s.study.show&&s.study.judged===false&&!s.study.stage){s.study.stage='copy';s.study.wrong=s.study.input;s.study.input='';s.study.show=false;s.study.judged=null}
 }
@@ -274,12 +280,17 @@ function checkedBackup(file){
  for(const [id,x] of Object.entries(raw.errors)){const u=get(x.id);valid(u&&id===String(x.id)&&int(x.v,u.q.length-1)&&int(x.ans,4)&&x.ans>0&&typeof x.open==='boolean');out.errors[id]={id:x.id,v:x.v,ans:x.ans,open:x.open}}
  for(const [id,m] of Object.entries(raw.memory)){valid(cardById.has(id)&&int(m.seen,1e8)&&int(m.miss,m.seen)&&['again','known'].includes(m.state)&&typeof m.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(m.day));out.memory[id]={seen:m.seen,miss:m.miss,state:m.state,day:m.day,misses:(m.misses||[]).map(z=>{valid(int(z.at,8640000000000000)&&typeof z.answer==='string'&&z.answer.length<=100);return {at:z.at,answer:z.answer}})}}
  for(const [id,m] of Object.entries(raw.memory))for(const field of ['helped','copied'])if(m[field]!=null){valid(int(m[field],1e8));out.memory[id][field]=m[field]}
+ const trials=arr=>{valid(Array.isArray(arr)&&arr.length<=3&&arr.every(a=>typeof a==='string'&&a.length<=100));return arr.slice()};
+ for(const [id,m] of Object.entries(raw.memory))if(m.rounds!==undefined){
+  valid(Array.isArray(m.rounds));out.memory[id].rounds=m.rounds.map(r=>{valid(r&&int(r.at,8640000000000000)&&Object.hasOwn(outcomeLabels,r.result));return {at:r.at,result:r.result,wrong:trials(r.wrong)}})
+ }
  for(const t of raw.history){valid(t.at===null||int(t.at,8640000000000000));out.history.push({k:t.k,at:t.at,rows:rows(t.k,t.rows,false,true)})}
  function queue(q,test){valid(Array.isArray(q)&&q.length<=cardBank.length&&new Set(q).size===q.length&&q.every(test));return q}
  if(raw.study){const d=raw.study;valid((d.topic===0||Object.hasOwn(topics,d.topic))&&Object.hasOwn(modes,d.mode)&&int(d.seen,cardBank.length)&&int(d.total,cardBank.length)&&int(d.round,1e8)&&d.round>0&&typeof d.show==='boolean'&&[null,true,false].includes(d.judged)&&typeof d.input==='string'&&typeof d.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.day));
  const allowed=id=>cardById.has(id)&&(!d.topic||cardById.get(id).unit===d.topic);
  out.study={topic:Number(d.topic),mode:d.mode,seen:d.seen,total:d.total,round:d.round,show:d.show,judged:d.judged,input:d.input.slice(0,100),day:d.day,queue:queue(d.queue,allowed),redo:queue(d.redo,allowed)};valid(d.queue.length+d.seen===d.total&&d.redo.every(id=>!d.queue.includes(id)))}
- if(raw.study?.stage){const d=raw.study;valid(['hint','retry','copy','helped','copied'].includes(d.stage)&&!!out.memory[d.queue[0]]&&typeof (d.wrong||'')==='string'&&(d.wrong||'').length<=100);const finished=['helped','copied'].includes(d.stage);valid(d.show===finished&&d.judged===(finished?false:null));Object.assign(out.study,{stage:d.stage,wrong:d.wrong||'',copyError:d.copyError===true})}
+ if(raw.study?.trials)out.study.trials=trials(raw.study.trials);
+ if(raw.study?.stage){const d=raw.study;valid(['hint','retry','initials','copy','helped','hint1','hint2','copied'].includes(d.stage)&&d.queue.length>0&&typeof (d.wrong||'')==='string'&&(d.wrong||'').length<=100);const finished=['helped','hint1','hint2','copied'].includes(d.stage);valid(d.show===finished&&d.judged===(finished?false:null)&&(['retry','initials'].includes(d.stage)||!!out.memory[d.queue[0]]));Object.assign(out.study,{stage:d.stage,wrong:d.wrong||'',copyError:d.copyError===true})}
  if(raw.deck){const d=raw.deck;valid(int(d.seen,30)&&int(d.total,30)&&int(d.round,1e8)&&typeof d.show==='boolean');out.deck={queue:queue(d.queue,id=>int(id,30)&&id>0),redo:queue(d.redo,id=>int(id,30)&&id>0),seen:d.seen,total:d.total,round:d.round,show:d.show}}
  return out
 }
@@ -291,17 +302,23 @@ const practiceURL='https://leavewithu.github.io/history-finals-2026-2/';
 const pairKey=key+':family-link', hexKey=/^[0-9a-f]{64}$/;
 const args=new URLSearchParams(location.hash.slice(1)), viewing=args.has('parent');
 let family=null,remote=null,sent='',syncBusy=false,readBusy=false,cloudMessage='',revision='',filterBy='all',filterTopic=0;
-const labels={all:'전체',known:'현재 맞힘',again:'현재 틀림',new:'미풀이',twice:'두 번 이상 틀림',thrice:'3회 이상 오답',recovered:'틀렸다가 맞힘'};
+const labels={all:'전체',known:'현재 맞힘',again:'복습할 카드',new:'미풀이',twice:'두 번 이상 틀림',thrice:'3회 이상 오답',recovered:'틀렸다가 맞힘'};
 function snapshot(){return {memory:s.memory,history:s.history}}
 function cardInfo(m){
- if(!m)return {status:'new',ok:0,miss:0,events:[]};
- const events=(m.misses||[]).filter(v=>v.answer.trim()),miss=events.length;
- return {status:m.state,ok:Math.max(0,m.seen-m.miss),miss,events};
+ const totals={solo:0,hint1:0,hint2:0,miss:0},rounds=m?.rounds||[];
+ for(const r of rounds)totals[r.result]++;
+ return {status:m?.state||'new',...totals,rounds,oldOk:(m?.seen||0)-(m?.miss||0),oldMiss:m?.miss||0,oldHelp:m?.helped||0,oldCopy:m?.copied||0,oldEvents:m?.misses||[]};
+}
+function tally(t){return Object.keys(outcomeLabels).map(k=>outcomeLabels[k]+' '+t[k]+'회').join(' · ')}
+function oldTally(t){return t.oldOk||t.oldMiss||t.oldHelp||t.oldCopy?'<p class="muted">이전 방식 기록: 맞힘 '+t.oldOk+'회 · 오답·복습 표시 '+t.oldMiss+'회 · 힌트로 맞힘(단계 미상) '+t.oldHelp+'회 · 따라쓰기 '+t.oldCopy+'회</p>':''}
+function roundHistory(r){
+ return r.rounds.slice().reverse().map(z=>'<p><small>'+dated(z.at)+'</small> · '+outcomeLabels[z.result]+(z.wrong.length?' · 시도한 답: '+z.wrong.map(escapeText).join(' → '):'')+'</p>').join('')+
+ r.oldEvents.slice().reverse().map(z=>'<p><small>'+dated(z.at)+' · 이전 기록</small> · '+(z.answer?'내 답: '+escapeText(z.answer):'자가 확인: 다시 외울 것')+'</p>').join('')
 }
 function progressData(data,topic){
- const rows=cardBank.filter(c=>!topic||c.unit===topic).map(c=>{const m=data.memory[c.id];return {c,...cardInfo(m),helped:m?.helped||0,copied:m?.copied||0}});
- const n={all:rows.length,known:0,again:0,new:0,twice:0,thrice:0,recovered:0,okAttempts:0,missAttempts:0,helped:0,copied:0};
- for(const r of rows){n[r.status]++;if(r.miss>=2)n.twice++;if(r.miss>=3)n.thrice++;if(r.miss&&r.status==='known')n.recovered++;n.okAttempts+=r.ok;n.missAttempts+=r.miss;n.helped+=r.helped;n.copied+=r.copied}
+ const rows=cardBank.filter(c=>!topic||c.unit===topic).map(c=>({c,...cardInfo(data.memory[c.id])}));
+ const n={all:rows.length,known:0,again:0,new:0,twice:0,thrice:0,recovered:0,solo:0,hint1:0,hint2:0,miss:0,oldOk:0,oldMiss:0,oldHelp:0,oldCopy:0};
+ for(const r of rows){n[r.status]++;if(r.miss>=2)n.twice++;if(r.miss>=3)n.thrice++;if((r.miss||r.oldMiss)&&r.status==='known')n.recovered++;for(const k of ['solo','hint1','hint2','miss','oldOk','oldMiss','oldHelp','oldCopy'])n[k]+=r[k]}
  return {rows,n};
 }
 function setProgressFilter(f,t){filterBy=f;filterTopic=Number(t)||0;paintProgress()}
@@ -309,15 +326,15 @@ function paintProgress(){if(viewing){if(remote)app.innerHTML=progressPage(remote
 function studentProgress(){return progressPage(snapshot(),false)}
 function progressPage(data,parent){
  const {rows,n}=progressData(data,filterTopic),done=n.all-n.new;
- const visible=rows.filter(r=>filterBy==='all'||r.status===filterBy||(filterBy==='twice'&&r.miss>=2)||(filterBy==='thrice'&&r.miss>=3)||(filterBy==='recovered'&&r.status==='known'&&r.miss>0)).sort((a,b)=>b.miss-a.miss);
- const list=visible.map(({c,status,miss,ok,events,helped,copied})=>'<details><summary>'+escapeText(c.q)+' <small>'+labels[status]+' · 오답 '+miss+'회</small></summary><p><b>정답</b> '+escapeText(c.a[0])+'</p><p>혼자 맞힘 '+ok+'회 · 힌트로 맞힘 '+helped+'회 · 따라쓰기 '+copied+'회</p>'+events.slice().reverse().map(z=>'<p><small>'+dated(z.at)+'</small> · 내 답: '+escapeText(z.answer)+'</p>').join('')+(miss?conceptStudy(c.concept,c,events.at(-1).answer):'')+'</details>').join('');
+ const visible=rows.filter(r=>filterBy==='all'||r.status===filterBy||(filterBy==='twice'&&r.miss>=2)||(filterBy==='thrice'&&r.miss>=3)||(filterBy==='recovered'&&r.status==='known'&&(r.miss||r.oldMiss))).sort((a,b)=>b.miss-a.miss||b.hint2-a.hint2||b.oldMiss-a.oldMiss);
+ const list=visible.map(r=>{const c=r.c,wrong=r.rounds.filter(z=>z.wrong.length).at(-1)?.wrong.at(-1)||r.oldEvents.at(-1)?.answer;return '<details><summary>'+escapeText(c.q)+' <small>'+labels[r.status]+' · 오답 '+r.miss+'회</small></summary><p><b>정답</b> '+escapeText(c.a[0])+'</p><p>'+tally(r)+'</p>'+oldTally(r)+roundHistory(r)+(wrong?conceptStudy(c.concept,c,wrong):'')+'</details>'}).join('');
  const tests=data.history.slice().reverse();
  const controls='<div class="actionrow">'+(parent?button('지금 새로고침','readFamily()'):family?button('조회 링크 복사','copyParent()')+' '+button('다시 동기화','syncFamily()'):button('보호자 연결','connectFamily()','primary'))+'</div><p id="cloudStatus" role="status" class="muted">'+escapeText(cloudMessage||(family?'동기화 대기':'이 기기에만 저장 중 · 보호자 연결 시 채점 기록만 공유됩니다.'))+'</p>';
  return '<div class="kicker">'+(parent?'보호자 · 읽기 전용':'학습 기록')+'</div><h1>'+(parent?'아이의 학습 진도':'내 진도')+'</h1>'+controls+
  '<div class="memtools"><label>암기 주제 <select onchange="setProgressFilter(filterBy,this.value)"><option value="0">전체 주제</option>'+Object.entries(topics).map(([id,t])=>'<option value="'+id+'" '+(filterTopic===Number(id)?'selected':'')+'>'+id+' · '+t+'</option>').join('')+'</select></label></div>'+
  '<h2>암기 진도 · '+done+' / '+n.all+'장</h2><progress aria-label="확인한 카드" max="'+n.all+'" value="'+done+'" style="width:100%;accent-color:#177666"></progress>'+
- '<p>현재 맞힘 <b>'+n.known+'장</b> · 현재 틀림 <b>'+n.again+'장</b> · 미풀이 <b>'+n.new+'장</b></p>'+
- '<p>두 번 이상 틀림 <b>'+n.twice+'장</b> · 3회 이상 오답 <b>'+n.thrice+'장</b> · 틀렸다가 맞힘 <b>'+n.recovered+'장</b></p><p class="muted">누적 풀이: 혼자 맞힘 '+n.okAttempts+'회 · 오답 '+n.missAttempts+'회 · 힌트로 맞힘 '+n.helped+'회 · 따라쓰기 '+n.copied+'회</p>'+
+ '<p>현재 맞힘 <b>'+n.known+'장</b> · 복습할 카드 <b>'+n.again+'장</b> · 미풀이 <b>'+n.new+'장</b></p>'+
+ '<p>두 번 이상 틀림 <b>'+n.twice+'장</b> · 3회 이상 오답 <b>'+n.thrice+'장</b> · 틀렸다가 맞힘 <b>'+n.recovered+'장</b></p><p>바퀴별 결과: '+tally(n)+'</p>'+oldTally(n)+
  '<section><h2>카드별 기록</h2><div class="memtools"><div class="seg" role="group" aria-label="카드 기록 필터">'+Object.entries(labels).map(([k,v])=>'<button aria-pressed="'+(k===filterBy)+'" onclick="setProgressFilter(\''+k+'\',filterTopic)">'+v+' '+n[k]+'</button>').join('')+'</div></div><div class="answers">'+(list||'<p>이 조건에 해당하는 카드가 없습니다.</p>')+'</div></section>'+
  '<section><h2>혼합시험 · '+tests.length+'회</h2><div class="answers">'+(tests.map(t=>'<details><summary>'+title(t.k)+' · 정답 '+score(t)+' / '+t.rows.length+' · '+dated(t.at)+'</summary>'+t.rows.map(detail).join('')+'</details>').join('')||'<p>아직 채점을 마친 시험이 없습니다.</p>')+'</div></section>';
 }
@@ -339,7 +356,7 @@ function queueFamilySync(){if(!family||viewing)return;clearTimeout(syncTimer);sy
 async function syncFamily(){
  if(!family||viewing||syncBusy)return;
  const data=snapshot(),body=JSON.stringify(data);if(body===sent)return;
- const count=Object.values(data.memory).reduce((n,m)=>n+m.seen,0)+data.history.reduce((n,t)=>n+t.rows.length,0);
+ const count=Object.values(data.memory).reduce((n,m)=>n+m.seen+(m.rounds?.length||0),0)+data.history.reduce((n,t)=>n+t.rows.length,0);
  if(!count){cloudStatus('첫 채점 후 자동으로 동기화됩니다.');return}
  syncBusy=true;cloudStatus('동기화 중');
  try{const f=family,{key:k,room}=await cryptoInfo(f.reader),report=await encodeReport(JSON.stringify({at:Date.now(),...data}),k);
